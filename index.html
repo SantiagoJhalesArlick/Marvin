@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marvin Rosadiño Valdez | Web Systems Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    
+    <!-- Stable PDF Bundle Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #0d0d0d !important;
+        }
+        .font-logo {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+        .bg-glow {
+            background-color: #0d0d0d;
+            background-image: radial-gradient(circle at 10% 30%, rgba(249, 115, 22, 0.08) 0%, transparent 50%),
+                              radial-gradient(circle at 90% 70%, rgba(249, 115, 22, 0.04) 0%, transparent 50%);
+        }
+    </style>
+</head>
+<body class="text-gray-300 min-h-screen bg-glow antialiased selection:bg-orange-500 selection:text-white relative">
+
+    <div class="max-w-7xl mx-auto px-6 lg:px-12 py-6">
+        
+        <!-- Header / Navigation -->
+        <header class="absolute top-0 left-0 w-full flex items-center justify-between py-8 px-6 lg:px-12 z-50">
+            <div class="font-logo text-xl font-bold tracking-tight text-white">
+                Valdez BT604E
+            </div>
+
+            <nav class="hidden md:flex items-center space-x-8 text-sm font-medium">
+                <a href="#home" class="text-orange-500 hover:text-orange-400 transition-colors">Home</a>
+                <a href="#about" class="text-gray-400 hover:text-white transition-colors">About Me</a>
+                <a href="#projects" class="text-gray-400 hover:text-white transition-colors">Projects</a>
+                <a href="#reflection" class="text-gray-400 hover:text-white transition-colors">Reflection</a>
+                <a href="#contact" class="text-gray-400 hover:text-white transition-colors">Contact</a>
+            </nav>
+            
+            <div>
+                <a href="#contact" class="bg-orange-500 hover:bg-orange-600 text-black font-semibold text-xs sm:text-sm px-4 py-2.5 rounded-lg transition-all">
+                    Let's Talk
+                </a>
+            </div>
+        </header>
+
+        <!-- Hero Section -->
+        <main id="home" class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center pt-28 pb-24">
+            <div class="lg:col-span-7 space-y-8 order-2 lg:order-1">
+                <div class="space-y-3">
+                    <p class="text-gray-400 font-medium tracking-wide text-sm sm:text-base">Hi, I am</p>
+                    <h1 class="text-3xl sm:text-5xl font-bold text-gray-100 tracking-tight">Marvin Rosadiño Valdez</h1>
+                    <h2 class="text-4xl sm:text-6xl font-extrabold text-orange-500 tracking-tight">Full-Stack Developer</h2>
+                </div>
+
+                <p class="text-gray-400 text-base sm:text-lg max-w-xl leading-relaxed font-light">
+                    Using clean code structures and attractive design to create smooth, high-performing web services. I connect intricate database systems with appealing user interfaces.
+                </p>
+
+                <div class="flex items-center space-x-4">
+                    <a href="https://www.facebook.com/marvin.valdez.37853" target="_blank" class="w-10 h-10 rounded-full border border-gray-800 flex items-center justify-center text-gray-400 hover:text-orange-500 hover:border-orange-500 transition-all bg-[#121212]">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                </div>
+
+                <div class="flex flex-wrap gap-4 pt-2">
+                    <a href="#contact" class="bg-orange-500 hover:bg-orange-600 text-black font-bold px-8 py-3.5 rounded-lg transition-all shadow-lg shadow-orange-500/10">
+                        Hire Me
+                    </a>
+                    <button onclick="generateCV()" class="border border-gray-800 hover:border-gray-600 text-white font-medium px-8 py-3.5 rounded-lg transition-all bg-white/5">
+                        Download CV
+                    </button>
+                </div>
+
+                <div class="pt-6 grid grid-cols-3 gap-4 max-w-lg bg-[#141414] border border-gray-900 rounded-xl p-5">
+                    <div>
+                        <div class="text-2xl sm:text-3xl font-bold text-orange-500">2+</div>
+                        <div class="text-xs text-gray-400 mt-1 uppercase tracking-wider">Years Coding</div>
+                    </div>
+                    <div class="border-l border-gray-800 pl-4">
+                        <div class="text-2xl sm:text-3xl font-bold text-orange-500">2+</div>
+                        <div class="text-xs text-gray-400 mt-1 uppercase tracking-wider">Projects Done</div>
+                    </div>
+                    <div class="border-l border-gray-800 pl-4">
+                        <div class="text-2xl sm:text-3xl font-bold text-orange-500">100%</div>
+                        <div class="text-xs text-gray-400 mt-1 uppercase tracking-wider">Commitment</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lg:col-span-5 flex justify-center order-1 lg:order-2">
+                <div class="relative w-72 h-72 sm:w-96 sm:h-96 rounded-full bg-[#121212] border border-gray-900 flex items-center justify-center overflow-hidden">
+                    <div class="absolute inset-0 bg-gradient-to-tr from-orange-500/10 to-transparent opacity-60"></div>
+                    <img src="marvin.jpg" alt="Marvin Rosadiño Valdez" class="w-full h-full object-cover grayscale contrast-115 transition-all duration-500 hover:scale-105 hover:grayscale-0">
+                </div>
+            </div>
+        </main>
+
+        <hr class="border-gray-900 my-12">
+
+        <!-- About Me Section -->
+        <section id="about" class="grid grid-cols-1 lg:grid-cols-12 gap-8 py-20 border-t border-gray-900 bg-[#0d0d0d]">
+            <div class="lg:col-span-4">
+                <h2 class="text-xs font-bold tracking-widest text-orange-500 uppercase mb-2">Profile</h2>
+                <h3 class="text-3xl font-bold text-white tracking-tight">About Me</h3>
+            </div>
+            <div class="lg:col-span-8 space-y-8">
+                <div class="space-y-4">
+                    <h4 class="text-lg font-semibold text-gray-200">Academic & Personal Background</h4>
+                    <p class="text-gray-400 font-light leading-relaxed">
+                        I am a passionate Information Technology student specializing in modern web systems, application logic, and database architecture. Balancing rigorous academic studies with real-world technical problems has given me hands-on proficiency across both frontend design and complex backend development workflows.
+                    </p>
+                </div>
+
+                <div class="space-y-4">
+                    <h4 class="text-lg font-semibold text-gray-200">Relevant Skills</h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="bg-[#111111] border border-gray-900 rounded-xl p-5">
+                            <h5 class="text-white font-medium mb-2 flex items-center gap-2">
+                                <span class="w-1.5 h-1.5 bg-orange-500 rounded-full"></span> Frontend Development
+                            </h5>
+                            <p class="text-sm text-gray-400 font-light">HTML5, CSS3, JavaScript (ES6+), and utility-first styling with Tailwind CSS frameworks.</p>
+                        </div>
+                        <div class="bg-[#111111] border border-gray-900 rounded-xl p-5">
+                            <h5 class="text-white font-medium mb-2 flex items-center gap-2">
+                                <span class="w-1.5 h-1.5 bg-orange-500 rounded-full"></span> Backend & Databases
+                            </h5>
+                            <p class="text-sm text-gray-400 font-light">Structured server-side programming using PHP combined with secure MySQL and MariaDB relational architectures.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="space-y-4">
+                    <h4 class="text-lg font-semibold text-gray-200">Career Objectives & Aspirations</h4>
+                    <div class="bg-gradient-to-r from-[#111111] to-[#0e0e0e] border border-gray-900 rounded-xl p-6 italic">
+                        "To secure a position as a Full-Stack Web Developer where I can implement advanced system design patterns, deploy scalable databases, and construct modern user interfaces. I aspire to optimize enterprise systems while continuously refining engineering principles within a highly collaborative team environment."
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="grid grid-cols-1 lg:grid-cols-12 gap-8 py-20 border-t border-gray-900 bg-[#0d0d0d]">
+            <div class="lg:col-span-4">
+                <h2 class="text-xs font-bold tracking-widest text-orange-500 uppercase mb-2">Course Showcase</h2>
+                <h3 class="text-3xl font-bold text-white tracking-tight">Projects & Activities</h3>
+            </div>
+            
+            <div class="lg:col-span-8 space-y-12">
+                <!-- Project 1 -->
+                <div class="bg-[#111111] border border-gray-900 rounded-2xl overflow-hidden p-6 space-y-6">
+                    <div class="h-48 sm:h-64 bg-[#181818] rounded-xl border border-gray-900/60 overflow-hidden relative">
+                        <img src="proj1.png" alt="Project 1" class="w-full h-full object-cover" />
+                    </div>
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between flex-wrap gap-2">
+                            <h4 class="text-xl font-bold text-white tracking-tight">Energy Efficiency & Conservation Management System</h4>
+                            <span class="text-xs px-2.5 py-1 bg-orange-500/10 text-orange-400 rounded-full font-mono border border-orange-500/20">Web Application</span>
+                        </div>
+                        <p class="text-gray-400 font-light text-sm leading-relaxed">
+                            An enterprise system application created to log, track, optimize, and report power utility usage diagnostics. Built specifically to handle complex calculations and administrative configurations securely.
+                        </p>
+                        <div class="flex flex-wrap gap-2 pt-2">
+                            <span class="text-xs bg-[#1a1a1a] px-3 py-1.5 rounded-md border border-gray-800 text-gray-300 font-mono">PHP</span>
+                            <span class="text-xs bg-[#1a1a1a] px-3 py-1.5 rounded-md border border-gray-800 text-gray-300 font-mono">MySQL</span>
+                            <span class="text-xs bg-[#1a1a1a] px-3 py-1.5 rounded-md border border-gray-800 text-gray-300 font-mono">Tailwind CSS</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="bg-[#111111] border border-gray-900 rounded-2xl overflow-hidden p-6 space-y-6">
+                    <div class="h-48 sm:h-64 bg-[#181818] rounded-xl border border-gray-900/60 overflow-hidden relative">
+                        <img src="proj2.png" alt="Project 2" class="w-full h-full object-cover" />
+                    </div>
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between flex-wrap gap-2">
+                            <h4 class="text-xl font-bold text-white tracking-tight">PawReach: Stray Animal Reporting & Adoption Portal</h4>
+                            <span class="text-xs px-2.5 py-1 bg-orange-500/10 text-orange-400 rounded-full font-mono border border-orange-500/20">Community Platform</span>
+                        </div>
+                        <p class="text-gray-400 font-light text-sm leading-relaxed">
+                            A localized digital asset platform created for active geo-location reporting of stray animals, streamlining the adoption tracking workflow process, and storing secure profile authentication layers.
+                        </p>
+                        <div class="flex flex-wrap gap-2 pt-2">
+                            <span class="text-xs bg-[#1a1a1a] px-3 py-1.5 rounded-md border border-gray-800 text-gray-300 font-mono">HTML5</span>
+                            <span class="text-xs bg-[#1a1a1a] px-3 py-1.5 rounded-md border border-gray-800 text-gray-300 font-mono">Tailwind CSS</span>
+                            <span class="text-xs bg-[#1a1a1a] px-3 py-1.5 rounded-md border border-gray-800 text-gray-300 font-mono">MariaDB</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Reflection Section -->
+        <section id="reflection" class="grid grid-cols-1 lg:grid-cols-12 gap-8 py-20 border-t border-gray-900 bg-[#0d0d0d]">
+            <div class="lg:col-span-4">
+                <h2 class="text-xs font-bold tracking-widest text-orange-500 uppercase mb-2">Academic Insight</h2>
+                <h3 class="text-3xl font-bold text-white tracking-tight">Learning Reflection</h3>
+            </div>
+            <div class="lg:col-span-8 prose prose-invert text-gray-400 font-light leading-relaxed space-y-6">
+                <p>
+                    Navigating through this Web Systems development course has been a deeply transformative academic experience. It effectively bridged the gap between abstract computer science concepts and concrete, industrial-grade implementation. The primary and most significant core realization acquired throughout this course is that software development is fundamentally less about writing raw lines of syntax and much more about architectural engineering design. Mastering relational schemas through MySQL, establishing secure server operations via backend controllers in PHP, and crafting responsive designs using Tailwind CSS emphasized the massive value of structural organization and standard maintenance. 
+                </p>
+                <p>
+                    However, the journey was not without its core challenges. One of the most prominent obstacles encountered during our application development sprints centered directly around system state preservation, responsive design compatibility, and unified cross-platform data handling. Debugging asynchronous data interactions and maintaining strict data normalization layers across several custom database schemas proved demanding. It forced me to think critically about edge cases, data sanitization, and interface rendering efficiency. 
+                </p>
+                <p>
+                    To systematically address and neutralize these challenges, I adopted a highly iterative, component-driven approach to coding. I broke complex modular problems down into isolated, testable scripts before trying to bind them together within the global ecosystem layout. Leveraging exhaustive modern documentation, mapping database visual entities cleanly beforehand, and testing user interface behaviors continuously inside device simulation viewports dramatically increased development precision. Ultimately, this course has completely reshaped my perspective on system scalability and has firmly equipped me with the logical maturity needed to design high-quality, professional web solutions.
+                </p>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="grid grid-cols-1 lg:grid-cols-12 gap-8 py-20 border-t border-gray-900 bg-[#0d0d0d]">
+            <div class="lg:col-span-4">
+                <h2 class="text-xs font-bold tracking-widest text-orange-500 uppercase mb-2">Get In Touch</h2>
+                <h3 class="text-3xl font-bold text-white tracking-tight">Contact Information</h3>
+            </div>
+            <div class="lg:col-span-8 bg-[#111111] border border-gray-900 rounded-2xl p-6 sm:p-8 space-y-6">
+                <p class="text-gray-400 font-light max-w-xl">
+                    Feel free to reach out via the communication routes below for inquiries, academic collaborations, or professional full-stack project development.
+                </p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-4">
+                    <div class="flex items-center space-x-4 bg-[#161616] p-4 rounded-xl border border-gray-900">
+                        <div class="w-10 h-10 rounded-lg bg-orange-500/10 text-orange-500 flex items-center justify-center">
+                            <i class="fa-regular fa-envelope text-lg"></i>
+                        </div>
+                        <div>
+                            <div class="text-xs text-gray-500 uppercase tracking-wider">Email Address</div>
+                            <a href="mailto:Avinvaldez20@gmail.com" class="text-sm font-medium text-gray-200 hover:text-orange-500 transition-colors">Avinvaldez20@gmail.com</a>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-4 bg-[#161616] p-4 rounded-xl border border-gray-900">
+                        <div class="w-10 h-10 rounded-lg bg-orange-500/10 text-orange-500 flex items-center justify-center">
+                            <i class="fab fa-linkedin text-lg"></i>
+                        </div>
+                        <div>
+                            <div class="text-xs text-gray-500 uppercase tracking-wider">Professional Link</div>
+                            <a href="#" class="text-sm font-medium text-gray-200 hover:text-orange-500 transition-colors">linkedin.com/in/marvinvaldez</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="border-t border-gray-900 pt-8 pb-12 flex flex-col sm:flex-row items-center justify-between text-xs text-gray-500">
+            <p>&copy; 2026 Marvin Rosadiño Valdez. All rights reserved.</p>
+            <p class="mt-2 sm:mt-0 font-light font-mono">Portfolio Web Application System</p>
+        </footer>
+
+        <!-- ================================================================= -->
+        <!-- PREMIUM PRINT SOURCE ENGINE                                      -->
+        <!-- Hides perfectly from your web screen using zero height metrics   -->
+        <!-- ================================================================= -->
+        <div class="h-0 w-0 overflow-hidden invisible select-none pointer-events-none">
+            
+            <div class="bg-white p-12 text-slate-800 max-w-4xl mx-auto" id="my-live-cv-print-node" style="font-family: 'Plus Jakarta Sans', sans-serif;">
+                <!-- Header Segment -->
+                <div class="border-b-4 border-orange-500 pb-6 mb-8">
+                    <h1 class="text-3xl font-extrabold text-slate-900 tracking-tight uppercase">MARVIN ROSADIÑO VALDEZ</h1>
+                    <p class="text-sm text-orange-600 font-bold tracking-widest uppercase mt-1">Full-Stack Developer</p>
+                    <div class="text-xs text-slate-500 mt-4 flex flex-wrap gap-x-6 gap-y-2 font-medium">
+                        <span><i class="fa-regular fa-envelope text-orange-500"></i> Avinvaldez20@gmail.com</span>
+                        <span><i class="fab fa-linkedin text-orange-500"></i> linkedin.com/in/marvinvaldez</span>
+                        <span><i class="fab fa-facebook-f text-orange-500"></i> facebook.com/marvin.valdez.37853</span>
+                    </div>
+                </div>
+
+                <!-- Career Objective -->
+                <div class="mb-8">
+                    <h2 class="text-xs font-bold text-slate-900 uppercase tracking-widest border-b border-slate-200 pb-2 mb-3">Career Objective</h2>
+                    <p class="text-slate-600 italic text-sm text-justify leading-relaxed">
+                        "To secure a position as a Full-Stack Web Developer where I can implement advanced system design patterns, deploy scalable databases, and construct modern user interfaces. I aspire to optimize enterprise systems while continuously refining engineering principles within a highly collaborative team environment."
+                    </p>
+                </div>
+
+                <!-- Core Engineering Competencies -->
+                <div class="mb-8">
+                    <h2 class="text-xs font-bold text-slate-900 uppercase tracking-widest border-b border-slate-200 pb-2 mb-4">Core Technical Skills</h2>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div class="bg-slate-50 border border-slate-200 rounded-xl p-5">
+                            <strong class="text-slate-900 block mb-1 font-bold text-sm">Frontend Engineering</strong>
+                            <span class="text-slate-600 text-xs leading-relaxed block">HTML5, CSS3, JavaScript (ES6+), and utility-first styling with Tailwind CSS frameworks.</span>
+                        </div>
+                        <div class="bg-slate-50 border border-slate-200 rounded-xl p-5">
+                            <strong class="text-slate-900 block mb-1 font-bold text-sm">Backend & Databases</strong>
+                            <span class="text-slate-600 text-xs leading-relaxed block">Structured server-side programming using PHP combined with secure MySQL and MariaDB relational architectures.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Showcase Projects -->
+                <div class="mb-8">
+                    <h2 class="text-xs font-bold text-slate-900 uppercase tracking-widest border-b border-slate-200 pb-2 mb-4">Key Projects Showcase</h2>
+                    
+                    <div class="mb-6 bg-slate-50 border border-slate-200 rounded-xl p-5">
+                        <div class="flex justify-between items-baseline flex-wrap gap-2">
+                            <strong class="text-slate-900 font-bold text-sm">Energy Efficiency & Conservation Management System</strong>
+                            <span class="text-[10px] text-orange-600 font-mono font-bold bg-orange-50 px-2 py-0.5 rounded border border-orange-100">PHP • MySQL • Tailwind</span>
+                        </div>
+                        <p class="text-slate-600 text-xs mt-2 text-justify leading-relaxed">
+                            An enterprise system application created to log, track, optimize, and report power utility usage diagnostics. Built specifically to handle complex calculations and administrative configurations securely.
+                        </p>
+                    </div>
+
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-5">
+                        <div class="flex justify-between items-baseline flex-wrap gap-2">
+                            <strong class="text-slate-900 font-bold text-sm">PawReach: Stray Animal Reporting & Adoption Portal</strong>
+                            <span class="text-[10px] text-orange-600 font-mono font-bold bg-orange-50 px-2 py-0.5 rounded border border-orange-100">HTML5 • Tailwind • MariaDB</span>
+                        </div>
+                        <p class="text-slate-600 text-xs mt-2 text-justify leading-relaxed">
+                            A localized digital asset platform created for active geo-location reporting of stray animals, streamlining the adoption tracking workflow process, and storing secure profile authentication layers.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Learning Reflections -->
+                <div class="mb-8">
+                    <h2 class="text-xs font-bold text-slate-900 uppercase tracking-widest border-b border-slate-200 pb-2 mb-3">Learning Reflection</h2>
+                    <p class="text-slate-600 text-xs text-justify leading-relaxed mb-3">
+                        Navigating through this Web Systems development course has effectively bridged the gap between abstract computer science concepts and concrete, industrial-grade implementation. The primary core realization acquired is that software development is fundamentally less about writing raw lines of syntax and much more about architectural engineering design.
+                    </p>
+                    <p class="text-slate-600 text-xs text-justify leading-relaxed">
+                        To systematically address application development sprints centering around system state preservation and responsive metrics, I adopted an iterative approach to coding. This course has completely reshaped my perspective on system scalability and firmly equipped me with the logical maturity needed to design professional web solutions.
+                    </p>
+                </div>
+
+                <!-- Academic Profile Base -->
+                <div>
+                    <h2 class="text-xs font-bold text-slate-900 uppercase tracking-widest border-b border-slate-200 pb-2 mb-3">Academic Background</h2>
+                    <div class="flex justify-between items-start flex-wrap gap-2 bg-slate-50 border border-slate-200 rounded-xl p-5">
+                        <div>
+                            <strong class="text-slate-900 font-bold text-sm">Information Technology Candidate</strong>
+                            <div class="text-slate-600 text-xs mt-1">Specializing in modern web systems, application logic, and database architecture.</div>
+                        </div>
+                        <span class="text-xs text-orange-600 font-bold bg-orange-50 px-3 py-1 rounded border border-orange-100">2026</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Error-Proof Capture Script Engine -->
+    <script>
+    function generateCV() {
+        const element = document.getElementById('my-live-cv-print-node');
+
+        const options = {
+            margin:       [30, 30, 30, 30], 
+            filename:     'Marvin_Valdez_CV.pdf',
+            image:        { type: 'jpeg', quality: 0.98 },
+            html2canvas:  { 
+                scale: 2, 
+                useCORS: true,
+                logging: false,
+                letterRendering: true
+            },
+            jsPDF:        { unit: 'pt', format: 'a4', orientation: 'portrait' }
+        };
+
+        html2pdf().set(options).from(element).save();
+    }
+    </script>
+
+</body>
+</html>
